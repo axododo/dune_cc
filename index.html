@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création de Personnage - Dune : Aventures dans l'Imperium</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-bg-6: rgba(249, 115, 22, 0.08);
+            --color-bg-7: rgba(236, 72, 153, 0.08);
+            --color-bg-8: rgba(6, 182, 212, 0.08);
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --status-bg-opacity: 0.15;
+            --status-border-opacity: 0.25;
+            --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            --color-success-rgb: 33, 128, 141;
+            --color-error-rgb: 192, 21, 47;
+            --color-warning-rgb: 168, 75, 47;
+            --color-info-rgb: 98, 108, 113;
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --letter-spacing-tight: -0.01em;
+            --space-0: 0;
+            --space-1: 1px;
+            --space-2: 2px;
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-10: 10px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+            --container-sm: 640px;
+            --container-md: 768px;
+            --container-lg: 1024px;
+            --container-xl: 1280px;
+            --dune-ochre: #C9A961;
+            --dune-gold: #D4AF37;
+            --dune-spice: #1E90FF;
+            --dune-dark: #1a1410;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-bg-1: rgba(29, 78, 216, 0.15);
+                --color-bg-2: rgba(180, 83, 9, 0.15);
+                --color-bg-3: rgba(21, 128, 61, 0.15);
+                --color-bg-4: rgba(185, 28, 28, 0.15);
+                --color-bg-5: rgba(107, 33, 168, 0.15);
+                --color-bg-6: rgba(194, 65, 12, 0.15);
+                --color-bg-7: rgba(190, 24, 93, 0.15);
+                --color-bg-8: rgba(8, 145, 178, 0.15);
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-primary-active: var(--color-teal-800);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-error: var(--color-red-400);
+                --color-success: var(--color-teal-300);
+                --color-warning: var(--color-orange-400);
+                --color-info: var(--color-gray-300);
+                --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+                --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+                --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+                --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                --color-success-rgb: var(--color-teal-300-rgb);
+                --color-error-rgb: var(--color-red-400-rgb);
+                --color-warning-rgb: var(--color-orange-400-rgb);
+                --color-info-rgb: var(--color-gray-300-rgb);
+            }
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: var(--line-height-normal);
+            padding: var(--space-24);
+        }
+
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-32);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--dune-gold);
+            margin-bottom: var(--space-8);
+        }
+
+        .header p {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+        }
+
+        .progress-container {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin-bottom: var(--space-24);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-12);
+        }
+
+        .progress-label {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+        }
+
+        .progress-step {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--dune-gold);
+            transition: width var(--duration-normal) var(--ease-standard);
+        }
+
+        .form-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            margin-bottom: var(--space-24);
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .step-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-24);
+            color: var(--dune-gold);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-20);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+
+        .required {
+            color: var(--color-error);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--space-12);
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            color: var(--color-text);
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            transition: border-color var(--duration-fast) var(--ease-standard);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: var(--focus-ring);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: var(--select-caret-light);
+            background-repeat: no-repeat;
+            background-position: right var(--space-12) center;
+            background-size: 16px;
+            padding-right: var(--space-32);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            select.form-control {
+                background-image: var(--select-caret-dark);
+            }
+        }
+
+        .help-text {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-top: var(--space-8);
+            margin-bottom: var(--space-16);
+        }
+
+        .info-box {
+            background: var(--color-bg-2);
+            border: 1px solid var(--dune-ochre);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin-bottom: var(--space-20);
+        }
+
+        .info-box-title {
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+
+        .skill-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-16);
+            margin-top: var(--space-20);
+        }
+
+        .skill-item {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-12);
+            text-align: center;
+        }
+
+        .skill-name {
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-4);
+            color: var(--color-text);
+        }
+
+        .skill-value {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--dune-gold);
+        }
+
+        .slider-container {
+            margin-bottom: var(--space-16);
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-8);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: var(--radius-full);
+            background: var(--color-secondary);
+            outline: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--dune-gold);
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--dune-gold);
+            cursor: pointer;
+            border: none;
+        }
+
+        .drives-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-16);
+        }
+
+        .drive-item {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+        }
+
+        .drive-name {
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+
+        .error-message {
+            color: var(--color-error);
+            font-size: var(--font-size-sm);
+            margin-top: var(--space-8);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--space-16);
+            margin-top: var(--space-32);
+        }
+
+        .btn {
+            padding: var(--space-12) var(--space-24);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            font-family: var(--font-family-base);
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .btn-primary {
+            background: var(--dune-gold);
+            color: var(--dune-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--dune-ochre);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .summary-section {
+            margin-bottom: var(--space-24);
+        }
+
+        .summary-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--dune-gold);
+            margin-bottom: var(--space-12);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .summary-content {
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin-top: var(--space-12);
+        }
+
+        .summary-item {
+            background: var(--color-background);
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            border: 1px solid var(--color-border);
+        }
+
+        .summary-item-label {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--space-4);
+        }
+
+        .summary-item-value {
+            color: var(--color-text);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .final-actions {
+            display: flex;
+            gap: var(--space-16);
+            flex-wrap: wrap;
+            margin-top: var(--space-32);
+        }
+
+        .btn-success {
+            background: var(--color-success);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-success:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .points-remaining {
+            font-weight: var(--font-weight-bold);
+            color: var(--dune-gold);
+            font-size: var(--font-size-lg);
+            margin-top: var(--space-16);
+            padding: var(--space-12);
+            background: var(--color-bg-2);
+            border-radius: var(--radius-base);
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: var(--space-16);
+            }
+
+            .form-card {
+                padding: var(--space-20);
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .final-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>Création de Personnage</h1>
+            <p>Dune : Aventures dans l'Imperium</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span class="progress-label" id="progressLabel">Informations de base</span>
+                <span class="progress-step" id="progressStep">Étape 1/12</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 8.33%"></div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <form id="characterForm">
+                <!-- ÉTAPE 1: Informations de base -->
+                <div class="step active" data-step="1">
+                    <h2 class="step-title">Informations de base</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="characterName">Nom du personnage <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="characterName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="playerName">Nom du joueur <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="playerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="house">Maison d'appartenance <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="house" required>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 2: Concept et archétype -->
+                <div class="step" data-step="2">
+                    <h2 class="step-title">Concept et archétype</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="concept">Concept de personnage <span class="required">*</span></label>
+                        <textarea class="form-control" id="concept" required></textarea>
+                        <p class="help-text">Décrivez le concept de votre personnage en quelques phrases</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="faction">Faction <span class="required">*</span></label>
+                        <select class="form-control" id="faction" required>
+                            <option value="">Choisir une faction...</option>
+                            <option value="Aucune">Aucune</option>
+                            <option value="Bene Gesserit">Bene Gesserit</option>
+                            <option value="Fremen">Fremen</option>
+                            <option value="Mentat">Mentat</option>
+                            <option value="Guilde Spatiale">Guilde Spatiale</option>
+                            <option value="Docteur Suk">Docteur Suk</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="archetype">Archétype <span class="required">*</span></label>
+                        <select class="form-control" id="archetype" required>
+                            <option value="">Choisir un archétype...</option>
+                            <option value="Courtisan">Courtisan</option>
+                            <option value="Guerrier">Guerrier</option>
+                            <option value="Espion">Espion</option>
+                            <option value="Conseiller">Conseiller</option>
+                            <option value="Assassin">Assassin</option>
+                            <option value="Garde du corps">Garde du corps</option>
+                            <option value="Swordmaster">Swordmaster</option>
+                            <option value="Médecin">Médecin</option>
+                            <option value="Négociateur">Négociateur</option>
+                            <option value="Éclaireur">Éclaireur</option>
+                            <option value="Héraut">Héraut</option>
+                            <option value="Marchand">Marchand</option>
+                            <option value="Mystique">Mystique</option>
+                            <option value="Scientifique">Scientifique</option>
+                            <option value="Agent de terrain">Agent de terrain</option>
+                            <option value="Commandant militaire">Commandant militaire</option>
+                            <option value="Troubadour">Troubadour</option>
+                            <option value="Enquêteur">Enquêteur</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 3: Compétences -->
+                <div class="step" data-step="3">
+                    <h2 class="step-title">Compétences</h2>
+                    <div class="info-box">
+                        <div class="info-box-title">Répartition des compétences</div>
+                        <p>Vous devez d'abord choisir une compétence primaire (6 points) et une compétence secondaire (5 points). Les autres compétences commencent à 4 points. Ensuite, vous avez <strong>5 points supplémentaires</strong> à répartir (maximum +3 par compétence).</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="primarySkill">Compétence primaire (6 points) <span class="required">*</span></label>
+                        <select class="form-control" id="primarySkill" required>
+                            <option value="">Choisir...</option>
+                            <option value="Battle">Battle</option>
+                            <option value="Communicate">Communicate</option>
+                            <option value="Discipline">Discipline</option>
+                            <option value="Move">Move</option>
+                            <option value="Understand">Understand</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="secondarySkill">Compétence secondaire (5 points) <span class="required">*</span></label>
+                        <select class="form-control" id="secondarySkill" required>
+                            <option value="">Choisir...</option>
+                            <option value="Battle">Battle</option>
+                            <option value="Communicate">Communicate</option>
+                            <option value="Discipline">Discipline</option>
+                            <option value="Move">Move</option>
+                            <option value="Understand">Understand</option>
+                        </select>
+                    </div>
+                    <div id="bonusPointsSection" style="display: none;">
+                        <h3 style="margin-top: var(--space-24); margin-bottom: var(--space-16); font-size: var(--font-size-lg);">Points supplémentaires à répartir</h3>
+                        <div id="bonusSliders"></div>
+                        <div class="points-remaining" id="pointsRemaining">Points restants : 5</div>
+                    </div>
+                    <div class="skill-display" id="skillDisplay" style="display: none;"></div>
+                </div>
+
+                <!-- ÉTAPE 4: Focalisations -->
+                <div class="step" data-step="4">
+                    <h2 class="step-title">Focalisations</h2>
+                    <p class="help-text">Les focalisations sont des spécialisations dans les compétences.</p>
+                    <div class="form-group">
+                        <label class="form-label" for="focus1">Focalisation 1 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="focus1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="focus2">Focalisation 2 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="focus2" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="focus3">Focalisation 3 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="focus3" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="focus4">Focalisation 4 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="focus4" required>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 5: Principes -->
+                <div class="step" data-step="5">
+                    <h2 class="step-title">Principes (Drives)</h2>
+                    <div class="info-box">
+                        <div class="info-box-title">Attribution des scores</div>
+                        <p>Attribuez les scores suivants aux 5 principes : <strong>8, 7, 6, 5, 4</strong>. Chaque score ne peut être utilisé qu'une seule fois.</p>
+                    </div>
+                    <div class="drives-grid">
+                        <div class="drive-item">
+                            <label class="drive-name" for="driveDuty">Duty (Devoir) <span class="required">*</span></label>
+                            <select class="form-control drive-select" id="driveDuty" required>
+                                <option value="">Choisir un score...</option>
+                                <option value="8">8</option>
+                                <option value="7">7</option>
+                                <option value="6">6</option>
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="drive-item">
+                            <label class="drive-name" for="driveFaith">Faith (Foi) <span class="required">*</span></label>
+                            <select class="form-control drive-select" id="driveFaith" required>
+                                <option value="">Choisir un score...</option>
+                                <option value="8">8</option>
+                                <option value="7">7</option>
+                                <option value="6">6</option>
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="drive-item">
+                            <label class="drive-name" for="driveJustice">Justice (Justice) <span class="required">*</span></label>
+                            <select class="form-control drive-select" id="driveJustice" required>
+                                <option value="8">8</option>
+                                <option value="7">7</option>
+                                <option value="6">6</option>
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="drive-item">
+                            <label class="drive-name" for="drivePower">Power (Pouvoir) <span class="required">*</span></label>
+                            <select class="form-control drive-select" id="drivePower" required>
+                                <option value="">Choisir un score...</option>
+                                <option value="8">8</option>
+                                <option value="7">7</option>
+                                <option value="6">6</option>
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="drive-item">
+                            <label class="drive-name" for="driveTruth">Truth (Vérité) <span class="required">*</span></label>
+                            <select class="form-control drive-select" id="driveTruth" required>
+                                <option value="">Choisir un score...</option>
+                                <option value="8">8</option>
+                                <option value="7">7</option>
+                                <option value="6">6</option>
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="error-message" id="drivesError" style="display: none;"></div>
+                </div>
+
+                <!-- ÉTAPE 6: Énoncés de principes -->
+                <div class="step" data-step="6">
+                    <h2 class="step-title">Énoncés de principes</h2>
+                    <p class="help-text">Écrivez un énoncé pour vos trois principes les plus élevés (scores 8, 7, et 6).</p>
+                    <div class="form-group">
+                        <label class="form-label" for="statement1">Énoncé pour le principe à 8 <span class="required">*</span></label>
+                        <textarea class="form-control" id="statement1" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="statement2">Énoncé pour le principe à 7 <span class="required">*</span></label>
+                        <textarea class="form-control" id="statement2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="statement3">Énoncé pour le principe à 6 <span class="required">*</span></label>
+                        <textarea class="form-control" id="statement3" required></textarea>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 7: Talents -->
+                <div class="step" data-step="7">
+                    <h2 class="step-title">Talents</h2>
+                    <p class="help-text">Les talents sont des capacités spéciales de votre personnage.</p>
+                    <div class="form-group">
+                        <label class="form-label" for="talent1">Talent 1 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="talent1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="talent2">Talent 2 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="talent2" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="talent3">Talent 3 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="talent3" required>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 8: Traits de personnalité -->
+                <div class="step" data-step="8">
+                    <h2 class="step-title">Traits de personnalité</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="trait1">Trait 1 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="trait1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="trait2">Trait 2 <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="trait2" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="trait3">Trait 3 (optionnel)</label>
+                        <input type="text" class="form-control" id="trait3">
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 9: Ambition -->
+                <div class="step" data-step="9">
+                    <h2 class="step-title">Ambition</h2>
+                    <p class="help-text">Quelle est l'ambition principale de votre personnage ?</p>
+                    <div class="form-group">
+                        <label class="form-label" for="ambition">Ambition du personnage <span class="required">*</span></label>
+                        <textarea class="form-control" id="ambition" required></textarea>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 10: Atouts -->
+                <div class="step" data-step="10">
+                    <h2 class="step-title">Atouts</h2>
+                    <p class="help-text">Les atouts représentent des ressources, équipement ou connexions de votre personnage.</p>
+                    <div class="form-group">
+                        <label class="form-label" for="asset1">Atout 1 (tangible obligatoire) <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="asset1" required>
+                        <p class="help-text">Doit être un objet physique ou équipement</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="asset2">Atout 2</label>
+                        <input type="text" class="form-control" id="asset2">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="asset3">Atout 3</label>
+                        <input type="text" class="form-control" id="asset3">
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 11: Historique et relations -->
+                <div class="step" data-step="11">
+                    <h2 class="step-title">Historique et relations</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="background">Historique du personnage <span class="required">*</span></label>
+                        <textarea class="form-control" id="background" required></textarea>
+                        <p class="help-text">Décrivez l'histoire de votre personnage</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="allies">Alliés et contacts (optionnel)</label>
+                        <textarea class="form-control" id="allies"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="rivals">Adversaires et rivaux (optionnel)</label>
+                        <textarea class="form-control" id="rivals"></textarea>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 12: Détails supplémentaires -->
+                <div class="step" data-step="12">
+                    <h2 class="step-title">Détails supplémentaires</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="appearance">Apparence physique (optionnel)</label>
+                        <textarea class="form-control" id="appearance"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="notes">Notes additionnelles (optionnel)</label>
+                        <textarea class="form-control" id="notes"></textarea>
+                    </div>
+                </div>
+
+                <!-- ÉCRAN FINAL: Résumé -->
+                <div class="step" data-step="13">
+                    <h2 class="step-title">Fiche de personnage complète</h2>
+                    <div id="characterSummary"></div>
+                </div>
+            </form>
+
+            <div class="navigation-buttons">
+                <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">Précédent</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">Suivant</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
